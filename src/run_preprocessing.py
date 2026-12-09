@@ -9,6 +9,7 @@ import logging
 from pathlib import Path
 import pickle
 from datetime import datetime, timezone
+import json
 
 from flunet_preproc import download_flunet_data, prepare_flunet_data
 
@@ -22,23 +23,9 @@ INTERVAL = max(INTERVAL, 60*30) # safeguard
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s",)
 logger = logging.getLogger(__name__)
 
-param_li = {
-    # (1) advanced pre-processing (slope / percent change)
-    "time_range_trace_ma": 20,  # 15
-    "time_range_stats_ma": 6,
-    "ma_n_min": 3,  # 3, # min n to compute slope
-    "ma_bin_size": 3,  # 4
-    "ma_degree": 1,
-    # (2) advanced pre-processing (burden / above Baseline)
-    "time_range_basli_bl": 52 * 4,
-    "time_range_trace_bl": 20,
-    "time_range_stats_bl": 6,
-    "bl_n_min": 3,  # min n to compute burden
-    "quantile_val": 0.50,  # 0.65 # originally 0.65
-    "mad_factor": 0.5,
-    "tol_thld": 10,  # 10
-    "na_thld": 0.40,  # tolerance for prop NAs
-}
+# with open("config/params.json", encoding="utf-8") as f:
+with open("/app/config/params.json", encoding="utf-8") as f:
+    param_li = json.load(f)
 
 FLUNET_DATA_URL = "https://xmart-api-public.who.int/FLUMART/VIW_FNT?$format=csv"
 

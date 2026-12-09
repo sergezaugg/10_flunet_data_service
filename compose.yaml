@@ -3,18 +3,17 @@
 # run:
 # docker compose up -d
 
-name: flunet-stack
+name: flunet-stack-2
 
 volumes:
   flunet_data:
     name: flunet_data
 
-
 services:
 
   # Data preparation service
   flunet-preproc:
-    image: flunet-preproc:v0.0.0
+    image: flunet-preproc:v0.9.2
     container_name: flunet-preproc
     restart: unless-stopped
     environment:
@@ -24,7 +23,7 @@ services:
 
   # Streamlit application
   flunet-minidash:
-    image: flunet-minidash:v0.0.0
+    image: flunet-minidash:v1.2.1
     container_name: flunet-minidash
     restart: unless-stopped
     depends_on:

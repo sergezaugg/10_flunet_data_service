@@ -5,7 +5,6 @@
 [![GitHub tag](https://img.shields.io/github/v/tag/sergezaugg/10_flunet_data_service)](https://github.com/sergezaugg/10_flunet_data_service/tags)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-
 - Simple wrapper around the [10_flunet_preprocessing package](https://github.com/sergezaugg/10_flunet_preprocessing)  
 - Downloads and provides data periodically via docker volume to several web-apps 
 
