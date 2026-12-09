@@ -1,0 +1,18 @@
+
+name: Docker CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  docker-build:
+    name: minimal docker build test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t flunet-preproc:v0.0.0 .
