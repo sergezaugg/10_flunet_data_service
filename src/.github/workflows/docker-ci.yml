@@ -7,7 +7,7 @@ on:
 
 jobs:
   docker-build:
-    name: minimal docker build test
+    name: minimal-docker-build-test
     runs-on: ubuntu-latest
 
     steps:
