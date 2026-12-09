@@ -1,0 +1,18 @@
+services:
+
+  flunet-preprocessor:
+    image: sergezaugg/flunet-preprocessor:1.0.0
+    container_name: flunet-preprocessor
+    restart: unless-stopped
+
+    volumes:
+      - flunet_data:/data
+
+
+volumes:
+  flunet_data:
+    name: flunet_data
+
+
+
+    
