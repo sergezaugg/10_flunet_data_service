@@ -46,7 +46,7 @@ def run_job():
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     DATA_PATH = Path(DATA_DIR, "flunet_data" + timestamp + ".pkl")
     df_dat, ts_download, sha256_download, dl_status = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
-    prep_li = prepare_flunet_data(df_dat, par=param_li, ts_today=ts_download)
+    prep_li = prepare_flunet_data(df_dat, param_li, ts_download, sha256_download, dl_status)
     # Export prepared data
     with open(DATA_PATH, "wb") as f:
         pickle.dump(prep_li, f, protocol=pickle.HIGHEST_PROTOCOL)
