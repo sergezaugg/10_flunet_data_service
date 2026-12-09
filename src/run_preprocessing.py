@@ -17,6 +17,8 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 INTERVAL = int(os.getenv("INTERVAL", 12 * 60 * 60))
 
+INTERVAL = max(INTERVAL, 60*30) # safeguard
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s",)
 logger = logging.getLogger(__name__)
 

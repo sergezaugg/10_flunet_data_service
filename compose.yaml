@@ -1,17 +1,40 @@
-services:
+# Template docker compose file 
+# Name of images and params may have to be adjusted before running
+# run:
+# docker compose up -d
 
-  flunet-preprocessor:
-    image: sergezaugg/flunet-preprocessor:1.0.0
-    container_name: flunet-preprocessor
-    restart: unless-stopped
-
-    volumes:
-      - flunet_data:/data
-
+name: flunet-stack
 
 volumes:
   flunet_data:
     name: flunet_data
+
+
+services:
+
+  # Data preparation service
+  flunet-preproc:
+    image: flunet-preproc:v0.0.0
+    container_name: flunet-preproc
+    restart: unless-stopped
+    environment:
+      INTERVAL: "21600"
+    volumes:
+      - flunet_data:/data
+
+  # Streamlit application
+  flunet-minidash:
+    image: flunet-minidash:v0.0.0
+    container_name: flunet-minidash
+    restart: unless-stopped
+    depends_on:
+      - flunet-preproc
+    environment:
+      DEPLOY_MODE: "docker"
+    ports:
+      - "50112:8501"
+    volumes:
+      - flunet_data:/data:ro
 
 
 
