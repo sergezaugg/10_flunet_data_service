@@ -1,0 +1,53 @@
+# Template docker compose file 
+# Name of images, version tags and params may have to be adjusted before running
+# run:
+# docker compose up -d
+# docker compose -f compose_b.yaml up -d
+
+name: flunet-stack-2-dev
+
+volumes:
+  flunet_data_dev:
+    name: flunet_data_dev
+
+services:
+
+  # Data preparation service
+  flunet-preproc-dev:
+    image: flunet-preproc:v0.9.2
+    container_name: flunet-preproc-dev
+    restart: unless-stopped
+    environment:
+      INTERVAL: "30"
+    volumes:
+      - flunet_data_dev:/data
+
+  # Streamlit application 1
+  flunet-minidash-dev:
+    image: flunet-minidash:v1.2.1
+    container_name: flunet-minidash-dev
+    restart: unless-stopped
+    depends_on:
+      - flunet-preproc-dev
+    environment:
+      DEPLOY_MODE: "docker"
+    ports:
+      - "50212:8501"
+    volumes:
+      - flunet_data_dev:/data:ro
+
+  # Streamlit application 2
+  flunet-explorer-dev:
+    image: flunet-explorer:v0.13.2
+    container_name: flunet-explorer-dev
+    restart: unless-stopped
+    depends_on:
+      - flunet-preproc-dev
+    environment:
+      DEPLOY_MODE: "docker"
+    ports:
+      - "50213:8501"
+    volumes:
+      - flunet_data_dev:/data:ro
+
+    
