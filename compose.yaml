@@ -1,5 +1,5 @@
 # Template docker compose file 
-# Name of images and params may have to be adjusted before running
+# Name of images, version tags and params may have to be adjusted before running
 # run:
 # docker compose up -d
 
@@ -21,7 +21,7 @@ services:
     volumes:
       - flunet_data:/data
 
-  # Streamlit application
+  # Streamlit application 1
   flunet-minidash:
     image: flunet-minidash:v1.2.1
     container_name: flunet-minidash
@@ -35,6 +35,18 @@ services:
     volumes:
       - flunet_data:/data:ro
 
-
+  # Streamlit application 2
+  flunet-explorer:
+    image: flunet-explorer:v0.0.0
+    container_name: flunet-explorer
+    restart: unless-stopped
+    depends_on:
+      - flunet-preproc
+    environment:
+      DEPLOY_MODE: "docker"
+    ports:
+      - "50113:8501"
+    volumes:
+      - flunet_data:/data:ro
 
     
