@@ -37,7 +37,7 @@ services:
 
   # Streamlit application 2
   flunet-explorer:
-    image: flunet-explorer:v0.0.0
+    image: flunet-explorer:v0.13.2
     container_name: flunet-explorer
     restart: unless-stopped
     depends_on:
