@@ -17,24 +17,27 @@ from flunet_preproc import download_flunet_data, prepare_flunet_data
 DATA_DIR = Path("/data")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-INTERVAL = int(os.getenv("INTERVAL", 12 * 60 * 60))
-INTERVAL = max(INTERVAL, 60*30) # safeguard
+# env var for re-download intervall
+INTERVAL = max(int(os.getenv("INTERVAL", 12 * 60 * 60)), 60*30) # with default and safeguard
+# env var to switch json params
+PAR = int(os.getenv("PAR", 0))
+# env var to pass Flunet Data URL
+DURL = os.getenv("DURL", "https://xmart-api-public.who.int/FLUMART/VIW_FNT?$format=csv")
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s",)
 logger = logging.getLogger(__name__)
 
-# with open("config/params.json", encoding="utf-8") as f:
-with open("/app/config/params.json", encoding="utf-8") as f:
+# with open(f"config/params_{PAR}.json", encoding="utf-8") as f:
+#     param_li = json.load(f)
+with open(f"/app/config/params_{PAR}.json", encoding="utf-8") as f:
     param_li = json.load(f)
-
-FLUNET_DATA_URL = "https://xmart-api-public.who.int/FLUMART/VIW_FNT?$format=csv"
 
 def run_job():
     logger.info("Starting FluNet preprocessing")
     # download and pre-process (do once)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     DATA_PATH = Path(DATA_DIR, "flunet_data" + timestamp + ".pkl")
-    df_dat, ts_download, sha256_download, dl_status = download_flunet_data(FLUNET_DATA_URL=FLUNET_DATA_URL)
+    df_dat, ts_download, sha256_download, dl_status = download_flunet_data(FLUNET_DATA_URL=DURL)
     prep_li = prepare_flunet_data(df_dat, param_li, ts_download, sha256_download, dl_status)
     # Export prepared data
     with open(DATA_PATH, "wb") as f:
@@ -49,6 +52,8 @@ if __name__ == "__main__":
         except Exception:
             logger.exception("Preprocessing failed")
         logger.info(f"Next execution in {INTERVAL} seconds")
+        logger.info(f"Using parameter set {PAR}")
+        logger.info(f"Data URL: {DURL}")
         time.sleep(INTERVAL)
 
 
