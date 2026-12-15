@@ -8,10 +8,13 @@
 - Simple wrapper around the [10_flunet_preprocessing package](https://github.com/sergezaugg/10_flunet_preprocessing)  
 - Downloads and provides data periodically via docker volume to several web-apps 
 
+# Build image
+```
+docker build -t flunet-preproc:v0.0.0 .         
+```
+
 # Usage
 ```
-docker build -t flunet-preproc:v0.0.0 .            
-
 docker volume create flunet_data         
 
 # use def data download interval and parame 
